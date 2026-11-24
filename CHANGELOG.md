@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Jobs that return documents say how they reach sources: `web.search` and `research.report` carry `"sources": "find"` (they find sources with no address given) and `web.read` carries `"sources": "read"` (it reads one at a given address); the check refuses any other value, and the field on a job that returns no documents. Vakyartha reads again with them when an answer chose only search results it never opened, or names what is missing while a job that finds sources is unused. Found on Vakyartha's turn outcome gate: offered every unused job that returns documents, a second read called the crawl job, which needs an address, three times for nothing.
+
 - Jobs whose results are pages say so: `web.search`, `web.read`, `web.crawl` and `research.report` carry `"returns": "documents"` in the vocabulary, and the check refuses any other value. Vakyartha takes the figures such pages state by reference instead of copying search hits as records. Found on Vakyartha's turn outcome gate: a census report charted its search hits' relevance score, and the census figures stayed in the hits' text.
 
 - Items say what their jobs cover when that is less than the jobs say: an optional one-sentence `coverage` on an integration or app. Every provider of the market jobs covers only Indian exchanges (`nse`, `nse-cmmkt`, `zerodha`, Market Terminal, Strategy Lab) and RBI Desk only the Reserve Bank of India, and each now says so. Found on Vakyartha's turn outcome gate: a report on an invented company's share offering, and the first-day close of another, chose the market skill and market jobs, whose sentences describe any listed stock.

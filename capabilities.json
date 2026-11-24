@@ -47,12 +47,14 @@
     {
       "id": "web.search",
       "about": "Search the open web for pages, news and sources.",
-      "returns": "documents"
+      "returns": "documents",
+      "sources": "find"
     },
     {
       "id": "web.read",
       "about": "Read a given web page or document at an address.",
-      "returns": "documents"
+      "returns": "documents",
+      "sources": "read"
     },
     {
       "id": "web.crawl",
@@ -62,7 +64,8 @@
     {
       "id": "research.report",
       "about": "Research a question across many sources and return a written report.",
-      "returns": "documents"
+      "returns": "documents",
+      "sources": "find"
     },
     {
       "id": "news.latest",
