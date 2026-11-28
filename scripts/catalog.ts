@@ -74,6 +74,23 @@ export function coverage(where: string, value: unknown): void {
   if (typeof value !== "string" || !/^\S[^\n]{8,198}\p{Sentence_Terminal}$/u.test(value)) throw new Error(`${where}: coverage is one sentence of 10 to 200 characters on one line`);
 }
 
+/**
+ * How to call each tool well, where its server's own description leaves the model guessing: plain sentences on one line,
+ * 10 to 300 characters (Projection's TOOL_NOTE_MAX, so a note is never cut), for a tool the catalog maps, with the
+ * shape it was reviewed against (Projection's toolSchemaHash). Vakyartha withholds a note once the tool's shape changes.
+ */
+export function toolNotes(where: string, value: unknown, mapped: readonly string[]): void {
+  if (value === undefined) return;
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${where}: tools.notes maps tool names to { text, schema }`);
+  for (const [tool, note] of Object.entries(value)) {
+    if (!mapped.includes(tool)) throw new Error(`${where}: tools.notes.${tool} names a tool tools.capabilities does not map`);
+    const { text, schema, ...rest } = (note && typeof note === "object" ? note : {}) as Record<string, unknown>;
+    if (Object.keys(rest).length) throw new Error(`${where}: tools.notes.${tool} holds only text and schema`);
+    if (typeof text !== "string" || !/^\S[^\n]{8,298}\p{Sentence_Terminal}$/u.test(text)) throw new Error(`${where}: tools.notes.${tool}.text is sentences of 10 to 300 characters on one line`);
+    if (typeof schema !== "string" || !/^[0-9a-f]{64}$/.test(schema)) throw new Error(`${where}: tools.notes.${tool}.schema is the toolSchemaHash the note was reviewed against`);
+  }
+}
+
 function walk(dir: string, prefix = ""): [string, Buffer][] {
   const found: [string, Buffer][] = [];
   for (const name of readdirSync(dir).sort()) {
@@ -290,6 +307,7 @@ function integration(id: string): Item {
   if (typeof caps !== "object" || Array.isArray(caps)) throw new Error(`${where}: tools.capabilities maps each tool name to capability ids`);
   for (const [tool, list] of Object.entries(caps)) if (!Array.isArray(list) || !list.length || !list.every(c => typeof c === "string")) throw new Error(`${where}: tools.capabilities.${tool} needs at least one capability id`);
   for (const tool of d.tools?.only ?? []) if (!Object.hasOwn(caps, tool)) throw new Error(`${where}: ${tool} is offered (tools.only) but says no capability`);
+  toolNotes(where, d.tools?.notes, Object.keys(caps));
   const credentials: string[] = (d.config ?? []).filter((c: { kind: string }) => c.kind === "secret").map((c: { label: string }) => c.label);
   return {
     kind: "integration", id, version: d.version, channel: channel(where, d.channel), name: d.name, description: d.description, category: group("integration", id, d.category ?? ""), author: d.publisher,

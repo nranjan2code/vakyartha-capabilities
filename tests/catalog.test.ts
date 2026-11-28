@@ -103,3 +103,18 @@ test("an item's coverage, when it gives one, is one sentence in any script; noth
     assert.doesNotThrow(() => coverage(i.id, doc.coverage), i.id);
   }
 });
+
+test("a tool's usage note is one line of sentences for a mapped tool, with the shape it was reviewed for", async () => {
+  const { toolNotes } = await import("../scripts/catalog.ts");
+  const schema = "a".repeat(64), mapped = ["ask"];
+  for (const text of ["Pass the owner/repo as GitHub writes it.", "所有者とリポジトリ名を書いてください。", "Ask one question. Pass a list for several."]) assert.doesNotThrow(() => toolNotes("item", { ask: { text, schema } }, mapped), text);
+  for (const [notes, why] of [
+    [{ other: { text: "Pass the owner/repo as written.", schema } }, /does not map/],
+    [{ ask: { text: "Two lines.\nOf text.", schema } }, /one line/],
+    [{ ask: { text: "x".repeat(300) + ".", schema } }, /300 characters/],
+    [{ ask: { text: "Pass the owner/repo as written.", schema: "abc" } }, /toolSchemaHash/],
+    [{ ask: { text: "Pass the owner/repo as written.", schema, extra: 1 } }, /only text and schema/],
+    [["ask"], /maps tool names/],
+  ] as const) assert.throws(() => toolNotes("item", notes, mapped), why, JSON.stringify(notes));
+  assert.doesNotThrow(() => toolNotes("item", undefined, mapped), "notes are optional");
+});
