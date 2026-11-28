@@ -37,20 +37,6 @@
       "read_wiki_structure": [
         "docs.read"
       ]
-    },
-    "notes": {
-      "ask_wiki_question": {
-        "text": "For a specific question about how a repository works. repoName is the GitHub owner/repo, such as rust-lang/cargo; for a project named without its owner, use its GitHub owner/repo. Several repositories, up to 10, can be asked about in one call as a list.",
-        "schema": "1fcd91434aee569dcf17bce5291f107ea9a6be84b2b9a0b8310d5761c8e4e4c3"
-      },
-      "read_wiki_structure": {
-        "text": "Lists the topics a repository's wiki covers; use it when the person asks what is documented. repoName is the GitHub owner/repo, such as rust-lang/cargo.",
-        "schema": "1ec36391e042163f66478b248e810e921d82aa64040e2d50857177df0ff3bda0"
-      },
-      "read_wiki_contents": {
-        "text": "Returns the whole wiki, which is often very long; for a question, use ask_wiki_question instead. repoName is the GitHub owner/repo, such as rust-lang/cargo.",
-        "schema": "1ec36391e042163f66478b248e810e921d82aa64040e2d50857177df0ff3bda0"
-      }
     }
   }
 }
