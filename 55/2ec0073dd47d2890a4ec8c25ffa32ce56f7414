@@ -1,3 +1,4 @@
 {
- "quick": {"result":"pass","at":"2026-12-01T15:57:40.617Z","platform":"darwin-arm64","node":"v26.14.0","seconds":2,"skipped":[],"failed":[]}
+ "quick": {"result":"pass","at":"2026-12-01T15:57:40.617Z","platform":"darwin-arm64","node":"v26.14.0","seconds":2,"skipped":[],"failed":[]},
+ "full": {"result":"pass","at":"2026-12-01T15:57:49.770Z","platform":"darwin-arm64","node":"v26.14.0","seconds":6,"skipped":[],"failed":[]}
 }
