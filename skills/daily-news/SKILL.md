@@ -8,7 +8,7 @@ metadata:
   enhances: "capability:web.search"
   category: live-data
   author: Vakyartha
-  version: "1.0.0"
+  version: "1.1.0"
 allowed-tools: read_skill_file use_skill app-news-desk__get_latest_articles app-news-desk__get_bulletin app-news-desk__get_story_coverage web__fetch_page
 ---
 
