@@ -51,7 +51,7 @@ Framework for synthesizing complex technical, market or academic questions into 
 
 ## Brief Structure & Analytical Synthesis
 
-Organize the research brief into clear, professional sections:
+Use the sections that serve the question; a short brief can be one synthesis with its findings. When the brief is long enough to need structure, these are the usual sections, and one with nothing real to say is left out rather than filled:
 
 1. **Executive Synthesis**:
    - State the core finding in the opening 2–3 sentences.

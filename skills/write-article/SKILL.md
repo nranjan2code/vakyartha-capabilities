@@ -38,14 +38,14 @@ Comprehensive, domain-neutral methodology for drafting, structuring, and polishi
 
 ## Core Editorial Craft & Structural Disciplines
 
-Every article must follow a deliberate architecture calibrated to its format:
+Scale the architecture to the piece: a short news analysis or opinion piece may be a headline, two or three sections and a close, while a whitepaper or feature can carry every part below. Use a part when it serves this article, never to fill a form:
 
 1. **Headline & Subtitle (The Hook & Promise)**:
    - **Headline**: Informative, specific, and engaging without deceptive clickbait. Clearly signal the subject and primary insight.
    - **Deck / Subtitle**: 1–2 sentences summarizing the central premise, context, or consequence.
    - **Byline & Metadata**: Explicitly state publication date, estimated reading time (e.g. `6 min read`), topic tags, and author/source attribution.
 2. **Executive Takeaways / Key Points**:
-   - Provide 3–4 core takeaways up front, so a reader can scan before reading in depth.
+   - For a long piece, provide 3–4 core takeaways up front, so a reader can scan before reading in depth; a short piece may open directly.
 3. **Structured Body & Section Pacing**:
    - Organize into logical sections, each with a clear thematic focus and its own heading.
    - Break up dense prose: keep paragraphs between 2–4 sentences.
@@ -59,7 +59,7 @@ Every article must follow a deliberate architecture calibrated to its format:
 
 ## More detail
 
-The host lays the article out as an article page (one reading-width column) through the shared presentation procedure; this skill supplies the content, not the layout. Before adding images or media, read `references/canvas-and-media.md` with read_skill_file.
+The host arranges the page through the shared presentation procedure; this skill supplies the content, not the layout. Before adding images or media, read `references/canvas-and-media.md` with read_skill_file.
 
 ## Sourcing, Fact Discipline & Ethics
 
